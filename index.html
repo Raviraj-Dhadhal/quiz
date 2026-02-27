@@ -1803,42 +1803,6 @@ b.parentElement.classList.add("show-answer");
 });
 }
 
-function loadQuiz() {
-  const quizForm = document.getElementById('quizForm');
-  quizForm.innerHTML = '';  // clear previous content if any
-
-  quizData.forEach((item, index) => {
-    // Create question container
-    const questionDiv = document.createElement('div');
-    questionDiv.className = 'question';
-
-    // Question text
-    const questionText = document.createElement('p');
-    questionText.textContent = `${index + 1}. ${item.q}`;
-    questionDiv.appendChild(questionText);
-
-    // Options container
-    const optionsDiv = document.createElement('div');
-    optionsDiv.className = 'options';
-
-    // Create option inputs
-    item.options.forEach((option, optIndex) => {
-      const label = document.createElement('label');
-      const input = document.createElement('input');
-      input.type = 'radio';
-      input.name = 'q' + index;
-      input.value = option;
-
-      label.appendChild(input);
-      label.appendChild(document.createTextNode(option));
-      optionsDiv.appendChild(label);
-    });
-
-    questionDiv.appendChild(optionsDiv);
-    quizForm.appendChild(questionDiv);
-  });
-}
-
 loadQuiz();
 
 </script>
